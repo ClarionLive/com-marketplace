@@ -1,0 +1,189 @@
+{
+  "properties": [
+    {
+      "name": "IsRunning",
+      "type": "BYTE",
+      "description": "Gets whether the server is currently listening for connections.",
+      "readonly": true
+    },
+    {
+      "name": "Port",
+      "type": "LONG",
+      "description": "Gets the port the server is currently listening on (0 if not running).",
+      "readonly": true
+    },
+    {
+      "name": "LastError",
+      "type": "STRING",
+      "description": "Gets the last error message.",
+      "readonly": true
+    },
+    {
+      "name": "ConnectedClientCount",
+      "type": "LONG",
+      "description": "Gets the number of currently connected clients.",
+      "readonly": true
+    }
+  ],
+  "methods": [
+    {
+      "name": "StartServer",
+      "description": "Start the WebSocket server listening on the given local port. Fires ServerStarted on success or ServerError on failure. Returns immediately and does not block.",
+      "parameters": [
+        {
+          "name": "port",
+          "type": "LONG",
+          "description": "The local TCP port to listen on"
+        }
+      ],
+      "returns": {
+        "type": "void",
+        "description": "Returns immediately; result is signalled via ServerStarted or ServerError event"
+      }
+    },
+    {
+      "name": "StopServer",
+      "description": "Stop the server and disconnect all clients. Fires ServerStopped once complete.",
+      "parameters": [],
+      "returns": {
+        "type": "void",
+        "description": ""
+      }
+    },
+    {
+      "name": "SendToClient",
+      "description": "Send a JSON payload to one specific connected client. The parameter must be a base64-encoded JSON string shaped like: {\"clientId\":\"...\",\"requestId\":\"...\",\"payload\":<anything>}. Returns true if the client was found and the send was queued.",
+      "parameters": [
+        {
+          "name": "base64Request",
+          "type": "STRING",
+          "description": "Base64-encoded JSON: {\"clientId\":\"...\",\"requestId\":\"...\",\"payload\":...}"
+        }
+      ],
+      "returns": {
+        "type": "BYTE",
+        "description": "True if client was found and send was queued, false otherwise"
+      }
+    },
+    {
+      "name": "Broadcast",
+      "description": "Send a JSON payload to every connected client. The parameter must be a base64-encoded JSON payload. Each client receives: {\"type\":\"broadcast\",\"payload\":<payload>}.",
+      "parameters": [
+        {
+          "name": "base64Payload",
+          "type": "STRING",
+          "description": "Base64-encoded JSON payload (any JSON value)"
+        }
+      ],
+      "returns": {
+        "type": "void",
+        "description": ""
+      }
+    },
+    {
+      "name": "DisconnectClient",
+      "description": "Forcibly disconnect one specific client.",
+      "parameters": [
+        {
+          "name": "clientId",
+          "type": "STRING",
+          "description": "The client ID to disconnect"
+        }
+      ],
+      "returns": {
+        "type": "void",
+        "description": ""
+      }
+    },
+    {
+      "name": "GetConnectedClients",
+      "description": "Get a JSON array of currently connected client IDs, each with its connection timestamp, e.g. [{\"clientId\":\"...\",\"connectedAt\":\"2026-08-23 10:00:00\"}].",
+      "parameters": [],
+      "returns": {
+        "type": "STRING",
+        "description": "JSON array of connected client objects"
+      }
+    },
+    {
+      "name": "GetNextEvent",
+      "description": "Poll-based alternative to COM push events. Call on a timer; returns the oldest queued event as JSON: {\"eventName\":\"...\",\"parm1\":\"...\",\"parm2\":\"...\",\"parm3\":\"...\"} or empty string if nothing is queued. Works simultaneously with normal COM events.",
+      "parameters": [],
+      "returns": {
+        "type": "STRING",
+        "description": "JSON event object, or empty string if queue is empty"
+      }
+    }
+  ],
+  "events": [
+    {
+      "name": "ServerStarted",
+      "description": "Fired once the server is actually listening and ready to accept connections.",
+      "parameters": [
+        {
+          "name": "port",
+          "type": "LONG",
+          "description": "The port the server started on"
+        }
+      ]
+    },
+    {
+      "name": "ServerStopped",
+      "description": "Fired once the server has fully stopped and all clients have been disconnected.",
+      "parameters": []
+    },
+    {
+      "name": "ServerError",
+      "description": "Fired when the server fails to start, or hits an unrecoverable error while running (e.g. port already in use, access denied).",
+      "parameters": [
+        {
+          "name": "errorMessage",
+          "type": "STRING",
+          "description": "Description of the error"
+        }
+      ]
+    },
+    {
+      "name": "ClientConnected",
+      "description": "Fired when a remote browser establishes a new WebSocket connection.",
+      "parameters": [
+        {
+          "name": "clientId",
+          "type": "STRING",
+          "description": "Unique ID assigned to this connection"
+        }
+      ]
+    },
+    {
+      "name": "ClientDisconnected",
+      "description": "Fired when a client's connection closes, for any reason (browser closed, network drop, DisconnectClient was called).",
+      "parameters": [
+        {
+          "name": "clientId",
+          "type": "STRING",
+          "description": "The ID of the client that disconnected"
+        }
+      ]
+    },
+    {
+      "name": "MessageReceived",
+      "description": "Fired when a message is received from a connected client. requestId is extracted from the incoming JSON for convenience. message is the full raw JSON text as received.",
+      "parameters": [
+        {
+          "name": "clientId",
+          "type": "STRING",
+          "description": "Which client sent this message"
+        },
+        {
+          "name": "requestId",
+          "type": "STRING",
+          "description": "Correlation ID extracted from the message, if present"
+        },
+        {
+          "name": "message",
+          "type": "STRING",
+          "description": "The full raw JSON text received"
+        }
+      ]
+    }
+  ]
+}

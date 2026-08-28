@@ -1,0 +1,30 @@
+name: "WebSocketServerCOMControl"
+version: "1.0.2.0"
+description: "WebSocket server COM control for Clarion. Hosts a local WebSocket server that lets connected browser clients communicate with your Clarion application in real time. Supports broadcasting to all clients, targeting individual clients, and event-driven or poll-based message handling."
+short_description: "WebSocket server COM control for Clarion that enables real-time browser-to-Clarion communication."
+prog_id: "WebSocketServerCOM.WebSocketServerCOMControl"
+assembly_name: "WebSocketServerCOM"
+control_type: "standard"
+ui_library: "WinForms"
+
+repository:
+  url: "https://github.com/antonnagel/WebSocketServerCOM"
+  branch: "main"
+
+author:
+  name: "Anton Nagel"
+  github: "antonnagel"
+
+compatibility:
+  dotnet: "net472"
+  clarion:
+    min_version: "11.0"
+    tested_versions: ["11.0", "12.0"]
+
+category: "Integration"
+tags: [websocket, server, networking, json, realtime, browser, clarion]
+
+changelog:
+  - version: "1.0.2.0"
+    date: "2026-08-28"
+    changes: "Initial release"

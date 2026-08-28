@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+  <assemblyIdentity
+      name="WebSocketServerCOM"
+      version="1.0.2.0"
+      processorArchitecture="x86"
+      type="win32"/>
+  <clrClass
+      clsid="{5b7e1c3a-2f44-4e9b-8a7d-1c6f0e9b3a21}"
+      progid="WebSocketServerCOM.WebSocketServerCOMControl"
+      threadingModel="Apartment"
+      name="WebSocketServerCOM.WebSocketServerCOMControl"
+      runtimeVersion="v4.0.30319">
+  </clrClass>
+  <file name="WebSocketServerCOM.dll">
+     <typelib
+         tlbid="{24f527ba-6b78-4fed-8fa9-6aa023bd73b9}"
+         version="1.0"
+         helpdir=""
+         resourceid="0"
+         flags="HASDISKIMAGE"/>
+  </file>
+</assembly>

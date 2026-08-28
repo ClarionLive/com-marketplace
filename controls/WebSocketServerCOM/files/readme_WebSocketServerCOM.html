@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocketServerCOM - API Documentation</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: #f7fafc;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        .content {
+            padding: 40px;
+        }
+        .info-box {
+            background: #ebf8ff;
+            border-left: 4px solid #4299e1;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .info-box strong {
+            color: #2c5282;
+        }
+        h2 {
+            color: #2d3748;
+            font-size: 1.8em;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        h3 {
+            color: #4a5568;
+            font-size: 1.3em;
+            margin: 25px 0 15px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 14px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+        tr:hover {
+            background-color: #f7fafc;
+        }
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+        code {
+            background: #edf2f7;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+            color: #2d3748;
+            border: 1px solid #e2e8f0;
+        }
+        pre.code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 18px 20px;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.88em;
+            line-height: 1.55;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        pre.code-block .cmt { color: #8fa8bf; font-style: italic; }
+        pre.code-block .bad { color: #fc8181; }
+        pre.code-block .good { color: #9ae6b4; }
+        .warn-box {
+            background: #fffaf0;
+            border-left: 4px solid #dd6b20;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .warn-box strong { color: #9c4221; }
+        .rules-table td:first-child {
+            font-family: 'Consolas', 'Monaco', monospace;
+            white-space: nowrap;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        .badge-property {
+            background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+            color: white;
+        }
+        .badge-method {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+        }
+        .badge-event {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+            color: white;
+        }
+        .section-card {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #e2e8f0;
+        }
+        .tech-badge {
+            display: inline-block;
+            background: #2d3748;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        ul {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+        li {
+            margin: 8px 0;
+            color: #4a5568;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e2e8f0;
+            text-align: center;
+            color: #718096;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>WebSocketServer</h1>
+            <p class="subtitle">COM Control for Clarion Applications</p>
+        </div>
+        <div class="content">
+            <div class="info-box">
+                <strong>ProgID:</strong> <code>WebSocketServerCOM.WebSocketServer</code><br>
+                <strong>Assembly:</strong> <code>WebSocketServerCOM.dll</code><br>
+                <strong>Type:</strong> Registration-Free COM (RegFree)
+            </div>
+
+            <div class="section-card">
+                <h3>Deployment Files</h3>
+                <p>This control package includes all necessary files for deployment:</p>
+                <ul>
+                    <li><code>WebSocketServerCOM.dll</code> - The COM control library</li>
+                    <li><code>WebSocketServerCOM.manifest</code> - RegFree COM registration</li>
+                    <li><code>WebSocketServerCOM.details</code> - Control metadata</li>
+                    <li><code>WebSocketServerCOM.events</code> - Event definitions</li>
+                    <li><code>WebSocketServerCOM.methods</code> - Properties and methods reference</li>
+                </ul>
+            </div>
+
+            <h2>Calling from Clarion</h2>
+
+            <h3>1 &mdash; Add the control to a window</h3>
+            <p>Place the <code>UltimateCOMControl</code> control template on your window and choose this control, or declare an <code>OLE</code> control directly:</p>
+<pre class="code-block">Window WINDOW('Demo'),AT(,,420,320),GRAY,SYSTEM
+         OLE,AT(10,10,400,260),USE(?Ctl),CREATE('WebSocketServerCOM.WebSocketServer')
+         END
+       END</pre>
+            <p>Your Clarion EXE also needs a manifest referencing <code>WebSocketServerCOM.manifest</code> &mdash; this control uses Registration-Free COM, so nothing is written to the registry.</p>
+
+            <h3>2 &mdash; Call a method</h3>
+            <p>Methods are invoked with <strong>string-expression syntax</strong>. The entire call is a Clarion string that the OLE layer parses at runtime.</p>
+<pre class="code-block"><span class="good">?Ctl{'MethodName()'}</span>                          <span class="cmt">! no parameters</span>
+<span class="good">?Ctl{'MethodName("Some Value")'}</span>              <span class="cmt">! literal parameter</span>
+<span class="good">?Ctl{'MethodName("' &amp; CLIP(MyVar) &amp; '")'}</span>     <span class="cmt">! variable parameter</span>
+ResultVar = <span class="good">?Ctl{'MethodName()'}</span>              <span class="cmt">! method with a return value</span></pre>
+            <p>Assignment to <code>PROP:OLE</code> does <strong>not</strong> invoke a method &mdash; it is a property mechanism only:</p>
+<pre class="code-block"><span class="bad">?Ctl{PROP:OLE,'MethodName'} = MyVar</span>          <span class="cmt">! WRONG - does not call anything</span>
+<span class="good">?Ctl{'MethodName("' &amp; CLIP(MyVar) &amp; '")'}</span>   <span class="cmt">! CORRECT</span></pre>
+
+            <h3>3 &mdash; Read and write a property</h3>
+<pre class="code-block">?Ctl{'PropertyName'} = 150                <span class="cmt">! set</span>
+CurrentValue = ?Ctl{'PropertyName'}       <span class="cmt">! get</span></pre>
+
+            <h3>4 &mdash; Parameter passing rules</h3>
+            <p>Because the call is parsed as text, these rules apply to every parameter (see the Clarion Help topic <em>Parameter Passing to OLE/OCX Methods</em>):</p>
+            <table class="rules-table">
+                <thead>
+                    <tr><th>Character in your data</th><th>What you must do</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>&quot; (double quote)</td><td>Double it &mdash; write <code>&quot;&quot;</code> &mdash; or the parameter terminates early.</td></tr>
+                    <tr><td>' (apostrophe)</td><td>Double it &mdash; write <code>''</code> &mdash; or the Clarion string literal terminates early.</td></tr>
+                    <tr><td>, (comma)</td><td>Read as a parameter separator. Wrap the value in double quotes.</td></tr>
+                    <tr><td>(space)</td><td>Only permitted inside a value wrapped in double quotes.</td></tr>
+                    <tr><td>CR / LF</td><td>Corrupts the call. Never allow line breaks into the command string.</td></tr>
+                </tbody>
+            </table>
+            <p>An alternative that sidesteps escaping entirely is to <code>BIND</code> the variable and name it inside the command string:</p>
+<pre class="code-block">BIND('MyVar', MyVar)
+?Ctl{'MethodName(MyVar)'}</pre>
+
+            <h3>5 &mdash; Passing JSON or other structured data</h3>
+            <p>Raw JSON must <strong>never</strong> be concatenated into a command string. It contains double quotes, commas and spaces &mdash; every one of which the parser reacts to:</p>
+<pre class="code-block"><span class="bad">?Ctl{'LoadData("{"name":"Q1 Sales","data":[1,2,3]}")'}</span>   <span class="cmt">! BROKEN</span></pre>
+            <p><strong>Base64-encode the JSON instead.</strong> The base64 alphabet is <code>A-Z a-z 0-9 + / =</code> &mdash; no quotes, no commas, no spaces &mdash; so it passes through the parser untouched. Decode it on the .NET side.</p>
+<pre class="code-block">JsonST   StringTheory
+
+  CODE
+  JsonST.SetValue('{"name":"Q1 Sales","data":[10,25,17,42]}')
+  JsonST.Base64Encode(st:NoWrap)          <span class="cmt">! st:NoWrap is REQUIRED - see warning below</span>
+  ?Ctl{'LoadData("' &amp; CLIP(JsonST.GetValue()) &amp; '")'}</pre>
+
+            <div class="warn-box">
+                <strong>&#9888; StringTheory's Base64Encode() wraps lines by default and will corrupt the call.</strong>
+                <p>The CapeSoft StringTheory documentation states: <em>&quot;By default lines are wrapped by inserting a carriage return, line feed pair (ASCII 13,10) to limit the line length to 80 characters.&quot;</em></p>
+                <p>Those CR/LF pairs land inside the OLE command string and break it. Always pass <code>st:NoWrap</code>. Note also that <code>Base64Encode()</code> is destructive &mdash; it replaces the object's value with the encoded form, so do not expect the original JSON to still be there afterwards.</p>
+                <p>If the JSON is held in a Clarion <code>BLOB</code> or <code>MEMO</code>, load it with <code>FromBlob()</code>, not <code>SetValue()</code> &mdash; <code>SetValue</code> against a BLOB silently does nothing.</p>
+            </div>
+
+            <p>Building JSON by concatenation is only safe for trusted values. If the data can contain a double quote, serialise it properly (jFiles into a StringTheory, for example) and base64 the result. StringTheory is not required &mdash; any base64 encoder will do &mdash; but the encoding step is not optional.</p>
+            <p>Corresponding .NET side:</p>
+<pre class="code-block">public void LoadData(string base64Json)
+{
+    var json = Encoding.UTF8.GetString(Convert.FromBase64String(base64Json));
+    <span class="cmt">// deserialise json here</span>
+}</pre>
+
+            <h3>6 &mdash; Receiving events</h3>
+            <p>Events are handled for you by the UltimateCOM template and class &mdash; you do not need to register a raw OCX callback. Place the <code>UltimateCOMControl</code> control template on the window and choose this control; the template generates the event plumbing.</p>
+            <p>Event parameters arrive as StringTheory objects on the class instance, which pairs directly with the base64 pattern above &mdash; encoded going out, StringTheory coming back:</p>
+<pre class="code-block"><span class="cmt">! Inside the generated event handling</span>
+CASE MyCOM.EventName
+OF 'SomeEventName'
+  ResponseJson = MyCOM.Parm1.GetValue()    <span class="cmt">! Parm1..Parm6 are &amp;StringTheory</span>
+END</pre>
+            <p>See the Events table below for the events this control raises, and the <em>UltimateCOM Template Guide</em> for the wiring.</p>
+
+            <h2>Properties</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+<tr><td colspan='3' style='text-align:center; color:#718096;'>No properties defined</td></tr>
+                </tbody>
+            </table>
+
+            <h2>Methods</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Description</th>
+                        <th>Returns</th>
+                    </tr>
+                </thead>
+                <tbody>
+            <tr>
+                <td><span class="badge badge-method">StartServer(port LONG)</span></td>
+                <td>Start the WebSocket server listening on the given local port (e.g. for Caddy to reverse_proxy into). Fires ServerStarted on success or ServerError on failure - this method returns immediately and does not block waiting for the result.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">StopServer()</span></td>
+                <td>Stop the server and disconnect all clients. Fires ServerStopped once complete.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">SendToClient(base64Request STRING)</span></td>
+                <td>Send a JSON payload to one specific connected client. Takes a SINGLE base64-encoded parameter (rather than separate clientId/ requestId/payload parameters) because this control's bracket- dispatch call syntax has only one reliable calling shape: Method("singleStringParam") - multiple comma-separated quoted parameters are not supported, and any literal double-quote characters inside a parameter (as any real JSON payload will have) break the outer quote-delimited parameter parsing. Base64 avoids both problems, since its alphabet contains none of the characters that are special to either Clarion's own string literal parser or this control's dispatch syntax.  The base64 content, once decoded, must be JSON shaped like: {"clientId":"...","requestId":"...","payload":&lt;anything&gt;} requestId may be omitted/empty - one is generated automatically. The final message sent over the socket is: {"requestId":"...","payload":&lt;payload&gt;} Returns true if the client was found and the send was queued, false otherwise (including if the base64/JSON was malformed).</td>
+                <td><code>BYTE</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">Broadcast(base64Payload STRING)</span></td>
+                <td>Send a JSON payload to every connected client. Takes a single base64-encoded JSON payload for the same reason as SendToClient - see its remarks. Sent to each client as {"type":"broadcast","payload":&lt;payload&gt;}.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">DisconnectClient(clientId STRING)</span></td>
+                <td>Forcibly disconnect one specific client.</td>
+                <td><code>void</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">GetConnectedClients()</span></td>
+                <td>Get a JSON array of currently connected client IDs, each with its connection timestamp, e.g. [{"clientId":"...","connectedAt":"2026-08-23 10:00:00"}]</td>
+                <td><code>STRING</code></td>
+            </tr>            <tr>
+                <td><span class="badge badge-method">GetNextEvent()</span></td>
+                <td>Poll-based alternative to the COM push events (ServerStarted, ClientConnected, etc.) - useful for apps that don't have the UltimateCOM event-bridge class available. Call this on a timer; every event that would normally fire as a COM event is also queued here, in order. Returns the oldest queued event as JSON: {"eventName":"...","parm1":"...","parm2":"...","parm3":"..."} or an empty string if nothing is queued. Both this and the normal COM events work simultaneously - use whichever fits your app.</td>
+                <td><code>STRING</code></td>
+            </tr>
+                </tbody>
+            </table>
+
+            <h2>Events</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Event</th>
+                        <th>Parameters</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+            <tr>
+                <td><span class="badge badge-event">ServerStarted</span></td>
+                <td><code>port LONG</code></td>
+                <td>Fired once the server is actually listening and ready to accept connections.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">ServerStopped</span></td>
+                <td><code>none</code></td>
+                <td>Fired once the server has fully stopped and all clients have been disconnected.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">ServerError</span></td>
+                <td><code>errorMessage STRING</code></td>
+                <td>Fired when the server fails to start, or hits an unrecoverable error while running (e.g. port already in use, access denied).</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">ClientConnected</span></td>
+                <td><code>clientId STRING</code></td>
+                <td>Fired when a remote browser establishes a new WebSocket connection.</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">ClientDisconnected</span></td>
+                <td><code>clientId STRING</code></td>
+                <td>Fired when a client's connection closes, for any reason (browser closed, network drop, DisconnectClient was called).</td>
+            </tr>            <tr>
+                <td><span class="badge badge-event">MessageReceived</span></td>
+                <td><code>clientId STRING, requestId STRING, message STRING</code></td>
+                <td>Fired when a message is received from a connected client. requestId is automatically extracted from the incoming JSON's "requestId" field for convenience (empty string if the browser didn't include one) - pass it back into SendToClient to reply to this specific request. message is the full, raw JSON text exactly as received, for the host application to inspect further (e.g. to read an "action" field).</td>
+            </tr>
+                </tbody>
+            </table>
+
+            <h2>Technical Specifications</h2>
+            <div class="section-card">
+                <p><strong>Technology Stack:</strong></p>
+                <div>
+                    <span class="tech-badge">.NET Framework 4.7.2</span>
+                    <span class="tech-badge">Win32 (x86)</span>
+                    <span class="tech-badge">RegFree COM</span>
+                    <span class="tech-badge">Apartment Threading</span>
+                </div>
+                <br><br>
+                <p><strong>COM Configuration:</strong></p>
+                <ul>
+                    <li><strong>ProgID:</strong> <code>WebSocketServerCOM.WebSocketServer</code></li>
+                    <li><strong>Registration:</strong> Registration-Free (no registry modifications)</li>
+                    <li><strong>Threading Model:</strong> Apartment (STA)</li>
+                    <li><strong>Platform:</strong> x86 (32-bit) for Clarion compatibility</li>
+                </ul>
+            </div>
+
+            <h2>Additional Resources</h2>
+            <div class="section-card">
+                <p>The following files are provided with this control:</p>
+                <ul>
+                    <li><code>WebSocketServerCOM.methods</code> - Properties and methods reference with Clarion data types</li>
+                    <li><code>WebSocketServerCOM.events</code> - Event definitions with parameters</li>
+                    <li><code>WebSocketServerCOM.details</code> - Control metadata and ProgID information</li>
+                </ul>
+                <p>These files are automatically generated during the build process and provide accurate Clarion-specific implementation details.</p>
+            </div>
+
+            <div class="footer">
+                <p>Generated for Clarion Development</p>
+                <p>Registration-Free COM â€¢ No Registry Pollution â€¢ Clean Deployment</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
