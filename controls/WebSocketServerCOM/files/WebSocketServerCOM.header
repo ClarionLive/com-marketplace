@@ -1,0 +1,12 @@
+﻿[ClarionPath]
+C:\Clarion11
+[ControlType]
+CSharp
+[Description]
+DocumentViewerCOM - Rich HTML Document Viewer COM Control for Clarion with printing, zoom, navigation, and search capabilities
+[DLL]
+WebSocketServerCOM
+[Version]
+1.0.2.0
+[ProgID]
+WebSocketServerCOM.WebSocketServerCOMControl

@@ -1,0 +1,10 @@
+﻿[FriendlyName]
+WebSocketServerCOMControl
+[ProgID]
+WebSocketServerCOM.WebSocketServerCOMControl
+[FilenameNoExtenstion]
+WebSocketServerCOM
+[Description]
+WebSocket server COM control for Clarion. Hosts a local WebSocket
+[ObjectName]
+WebSocketServerCOM_WebSocketServerCOMControl

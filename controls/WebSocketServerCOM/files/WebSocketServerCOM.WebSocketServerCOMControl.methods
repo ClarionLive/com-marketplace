@@ -1,0 +1,87 @@
+﻿[Property]
+IsRunning
+[PropertyType]
+BYTE
+[PropertyDescription]
+Gets whether the server is currently listening for connections.
+
+[Property]
+Port
+[PropertyType]
+LONG
+[PropertyDescription]
+Gets the port the server is currently listening on (0 if not running).
+
+[Property]
+LastError
+[PropertyType]
+STRING
+[PropertyDescription]
+Gets the last error message.
+
+[Property]
+ConnectedClientCount
+[PropertyType]
+LONG
+[PropertyDescription]
+Gets the number of currently connected clients.
+
+[Method]
+StartServer
+[MethodDescription]
+Start the WebSocket server listening on the given local port (e.g. for Caddy to reverse_proxy into). Fires ServerStarted on success or ServerError on failure - this method returns immediately and does not block waiting for the result.
+[Parameter]
+port
+[ParameterType]
+LONG
+[ParameterDescription]
+The local TCP port to listen on
+
+[Method]
+StopServer
+[MethodDescription]
+Stop the server and disconnect all clients. Fires ServerStopped once complete.
+
+[Method]
+SendToClient
+[MethodDescription]
+Send a JSON payload to one specific connected client. Takes a SINGLE base64-encoded parameter (rather than separate clientId/ requestId/payload parameters) because this control's bracket- dispatch call syntax has only one reliable calling shape: Method("singleStringParam") - multiple comma-separated quoted parameters are not supported, and any literal double-quote characters inside a parameter (as any real JSON payload will have) break the outer quote-delimited parameter parsing. Base64 avoids both problems, since its alphabet contains none of the characters that are special to either Clarion's own string literal parser or this control's dispatch syntax.  The base64 content, once decoded, must be JSON shaped like: {"clientId":"...","requestId":"...","payload":&lt;anything&gt;} requestId may be omitted/empty - one is generated automatically. The final message sent over the socket is: {"requestId":"...","payload":&lt;payload&gt;} Returns true if the client was found and the send was queued, false otherwise (including if the base64/JSON was malformed).
+[Parameter]
+base64Request
+[ParameterType]
+STRING
+[ParameterDescription]
+Base64-encoded JSON: {"clientId":"...","requestId":"...","payload":...}
+
+[Method]
+Broadcast
+[MethodDescription]
+Send a JSON payload to every connected client. Takes a single base64-encoded JSON payload for the same reason as SendToClient - see its remarks. Sent to each client as {"type":"broadcast","payload":&lt;payload&gt;}.
+[Parameter]
+base64Payload
+[ParameterType]
+STRING
+[ParameterDescription]
+Base64-encoded JSON payload (any JSON value)
+
+[Method]
+DisconnectClient
+[MethodDescription]
+Forcibly disconnect one specific client.
+[Parameter]
+clientId
+[ParameterType]
+STRING
+[ParameterDescription]
+The client ID to disconnect
+
+[Method]
+GetConnectedClients
+[MethodDescription]
+Get a JSON array of currently connected client IDs, each with its connection timestamp, e.g. [{"clientId":"...","connectedAt":"2026-08-23 10:00:00"}]
+
+[Method]
+GetNextEvent
+[MethodDescription]
+Poll-based alternative to the COM push events (ServerStarted, ClientConnected, etc.) - useful for apps that don't have the UltimateCOM event-bridge class available. Call this on a timer; every event that would normally fire as a COM event is also queued here, in order. Returns the oldest queued event as JSON: {"eventName":"...","parm1":"...","parm2":"...","parm3":"..."} or an empty string if nothing is queued. Both this and the normal COM events work simultaneously - use whichever fits your app.
+

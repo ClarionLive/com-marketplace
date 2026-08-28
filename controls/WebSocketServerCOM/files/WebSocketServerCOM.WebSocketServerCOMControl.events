@@ -1,0 +1,66 @@
+﻿[Event]
+ServerStarted
+[EventDescription]
+Fired once the server is actually listening and ready to accept connections.
+[Parameter1]
+port
+[Parameter1Type]
+LONG
+[Parameter1Description]
+The port the server started on
+[Event]
+ServerStopped
+[EventDescription]
+Fired once the server has fully stopped and all clients have been disconnected.
+[Event]
+ServerError
+[EventDescription]
+Fired when the server fails to start, or hits an unrecoverable error while running (e.g. port already in use, access denied).
+[Parameter1]
+errorMessage
+[Parameter1Type]
+STRING
+[Parameter1Description]
+Description of the error
+[Event]
+ClientConnected
+[EventDescription]
+Fired when a remote browser establishes a new WebSocket connection.
+[Parameter1]
+clientId
+[Parameter1Type]
+STRING
+[Parameter1Description]
+Unique ID assigned to this connection
+[Event]
+ClientDisconnected
+[EventDescription]
+Fired when a client's connection closes, for any reason (browser closed, network drop, DisconnectClient was called).
+[Parameter1]
+clientId
+[Parameter1Type]
+STRING
+[Parameter1Description]
+The ID of the client that disconnected
+[Event]
+MessageReceived
+[EventDescription]
+Fired when a message is received from a connected client. requestId is automatically extracted from the incoming JSON's "requestId" field for convenience (empty string if the browser didn't include one) - pass it back into SendToClient to reply to this specific request. message is the full, raw JSON text exactly as received, for the host application to inspect further (e.g. to read an "action" field).
+[Parameter1]
+clientId
+[Parameter1Type]
+STRING
+[Parameter1Description]
+Which client sent this message
+[Parameter2]
+requestId
+[Parameter2Type]
+STRING
+[Parameter2Description]
+Correlation ID extracted from the message, if present
+[Parameter3]
+message
+[Parameter3Type]
+STRING
+[Parameter3Description]
+The full raw JSON text received
